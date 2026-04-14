@@ -1,73 +1,202 @@
-# Welcome to your Lovable project
+# CollabBridge
 
-## Project info
+CollabBridge is a role-based startup collaboration platform that connects founders, contributors, and investors in one place. The project includes a React frontend for discovery and dashboards, plus a Node.js/Express backend with MongoDB for authentication and project persistence.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Overview
 
-## How can I edit this code?
+CollabBridge is built around three user roles:
 
-There are several ways of editing your application.
+- Founders can sign up, create startup projects, and manage their own project list from the dashboard.
+- Contributors can explore projects, view project details, and apply through the UI.
+- Investors can browse opportunities, inspect funding progress, and invest through the UI flow.
 
-**Use Lovable**
+The frontend already includes polished screens for landing, auth, dashboards, project discovery, chat, notifications, profile, resume upload, investments, and portfolio views.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+### Frontend
 
-**Use your preferred IDE**
+- React 18
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- React Router
+- TanStack Query
+- Framer Motion
+- Axios
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Backend
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js
+- Express
+- MongoDB
+- Mongoose
+- CORS
 
-Follow these steps:
+## Project Structure
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```text
+CollabBridge/
+|- src/                  # React frontend source
+|  |- components/        # Reusable UI and layout components
+|  |- context/           # Auth context
+|  |- pages/             # Route-level pages
+|  |- services/          # API helpers and demo data
+|  |- test/              # Frontend tests
+|- public/               # Static assets
+|- backend/              # Express + MongoDB backend
+|  |- models/            # Mongoose models
+|  |- server.js          # API server entry point
+|- README.md
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Implemented Features
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Frontend Features
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- Marketing landing page with animated sections
+- Role-based signup for founder, contributor, and investor accounts
+- Login flow with local session persistence using `localStorage`
+- Founder dashboard with project list fetched from the backend
+- Explore Projects page with search and category/stage filters
+- Project details page with contributor/investor actions
+- Create Project page with a simple AI-style description generator mock
+- Additional UI pages for chat, notifications, profile, resume upload, investments, applications, and portfolio
+
+### Backend Features
+
+- User signup
+- User login
+- Project creation
+- Fetch projects created by a specific founder
+- Fetch all projects
+
+## Current Integration Status
+
+The project is partially integrated with the backend.
+
+- Fully connected to backend:
+  - Signup
+  - Login
+  - Create project
+  - Founder dashboard project list
+- Still using mock/demo data in the frontend:
+  - Explore projects
+  - Project details
+  - Investments
+  - Messages
+  - Notifications
+  - Several dashboard widgets and secondary pages
+
+This is important when testing the app: some views show static sample content even though auth and project creation are stored in MongoDB.
+
+## API Endpoints
+
+The backend currently exposes these routes:
+
+- `POST /signup` - create a new user
+- `POST /login` - authenticate a user
+- `POST /create-project` - create a new project
+- `GET /my-projects/:userId` - fetch projects created by one founder
+- `GET /all-projects` - fetch every project
+
+The server runs on `http://localhost:5000`.
+
+## Database
+
+MongoDB is expected to run locally at:
+
+```text
+mongodb://127.0.0.1:27017/collabridge
+```
+
+There is no environment-variable based configuration yet, so the backend currently depends on this hardcoded local connection string.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB running locally
+
+### 1. Install frontend dependencies
+
+From the project root:
+
+```bash
+npm install
+```
+
+### 2. Install backend dependencies
+
+From the `backend` folder:
+
+```bash
+cd backend
+npm install
+```
+
+### 3. Start MongoDB
+
+Make sure your local MongoDB service is running on port `27017`.
+
+### 4. Start the backend
+
+From the `backend` folder:
+
+```bash
+node server.js
+```
+
+### 5. Start the frontend
+
+From the project root:
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The frontend will usually start on `http://localhost:5173`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Available Frontend Scripts
 
-**Use GitHub Codespaces**
+From the project root:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run test
+```
 
-## What technologies are used for this project?
+## Backend Notes
 
-This project is built with:
+- The backend does not yet use environment variables.
+- Passwords are currently stored in plain text.
+- The backend `package.json` does not yet define a start script.
+- Error handling and validation are minimal.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Known Limitations
 
-## How can I deploy this project?
+- Mixed real and mock data flows across the app
+- No password hashing or authentication tokens
+- No protected backend routes
+- No `.env` configuration
+- No production deployment setup documented yet
+- Some dashboard statistics are placeholders
+- Project editing is not implemented even though the UI suggests it
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Suggested Next Improvements
 
-## Can I connect a custom domain to my Lovable project?
+- Add environment-based configuration for API URLs and MongoDB
+- Hash passwords with `bcrypt`
+- Add JWT-based authentication
+- Replace mock project data with API-driven data everywhere
+- Add backend validation for user and project payloads
+- Add proper backend scripts such as `start` and `dev`
+- Add contributor applications and investment persistence
 
-Yes, you can!
+## Team Note
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+This README reflects the project as it currently exists in the repository on April 14, 2026, rather than the original template the repo was created with.
