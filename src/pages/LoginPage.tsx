@@ -25,9 +25,8 @@ export default function LoginPage() {
         password,
       });
 
-      console.log("LOGIN RESPONSE:", res.data); // 🔥 debug
+      console.log("LOGIN RESPONSE:", res.data);
 
-      // 🔥 HANDLE BOTH CASES (with or without 'user')
       const userData = res.data.user ? res.data.user : res.data;
 
       if (userData) {
@@ -39,7 +38,7 @@ export default function LoginPage() {
         });
 
         toast({
-          title: "Login Successful 🎉",
+          title: "Login Successful",
           description: `Welcome back, ${userData.fullName}`,
         });
 
@@ -60,13 +59,6 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleGoogleLogin = () => {
-    toast({
-      title: "Google Sign-In",
-      description: "Will be available later",
-    });
   };
 
   const handleForgotPassword = () => {
@@ -100,7 +92,7 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className="w-full h-10 pl-10 pr-3 border rounded-lg"
-                  placeholder="you@example.com"
+                  placeholder="email@example.com"
                 />
               </div>
             </div>
@@ -149,15 +141,6 @@ export default function LoginPage() {
               {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
-
-          {/* GOOGLE */}
-          <Button
-            variant="outline"
-            className="w-full mt-4"
-            onClick={handleGoogleLogin}
-          >
-            Continue with Google
-          </Button>
 
           {/* SIGNUP */}
           <p className="text-center text-sm mt-4">

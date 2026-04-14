@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 font-bold text-lg mb-4">
-              <div className="h-7 w-7 rounded-lg gradient-primary flex items-center justify-center text-primary-foreground text-xs font-black">CB</div>
+              <img src="public/favicon.ico" alt="CollabBridge Logo" className="h-7 w-7 rounded-lg" />
               CollabBridge
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">

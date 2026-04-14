@@ -21,9 +21,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-6">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 font-bold text-xl tracking-tight">
-          <div className="h-8 w-8 rounded-lg gradient-primary flex items-center justify-center text-primary-foreground text-sm font-black">
-            CB
-          </div>
+          <img src="public/favicon.ico" alt="CollabBridge Logo" className="h-10 w-10 rounded-lg" />
           <span className="hidden sm:inline">CollabBridge</span>
         </Link>
 
@@ -52,9 +50,9 @@ export default function Navbar() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="gap-2 pl-2">
                     <div className="h-8 w-8 rounded-full gradient-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
-                      {user?.name?.charAt(0) || "U"}
+                      {user?.fullName?.charAt(0) || "U"}
                     </div>
-                    <span className="hidden sm:inline text-sm">{user?.name}</span>
+                    <span className="hidden sm:inline text-sm">{user?.fullName}</span>
                     <ChevronDown className="h-3 w-3" />
                   </Button>
                 </DropdownMenuTrigger>

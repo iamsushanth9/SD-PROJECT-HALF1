@@ -14,7 +14,7 @@ export default function ContributorDashboardPage() {
     <div className="max-w-7xl mx-auto space-y-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Welcome back, {user?._name || "Contributor"}</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Welcome back, {user?.fullName || "Contributor"}</h1>
           <p className="text-muted-foreground">Discover projects and grow your portfolio.</p>
         </div>
         <div className="flex gap-2">

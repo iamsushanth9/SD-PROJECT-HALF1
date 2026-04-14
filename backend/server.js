@@ -16,7 +16,6 @@ mongoose.connect("mongodb://127.0.0.1:27017/collabridge")
 .catch(err => console.log(err));
 
 
-// ✅ SIGNUP API (put first or anywhere before listen)
 app.post("/signup", async (req, res) => {
   console.log("SIGNUP HIT:", req.body); // 👈 ADD THIS
 
@@ -33,9 +32,6 @@ app.post("/signup", async (req, res) => {
   res.json({ message: "Signup successful" });
 });
 
-
-// ✅ LOGIN API (PUT HERE 👇)
-// ✅ LOGIN API (FIXED)
 app.post("/login", async (req, res) => {
   console.log("LOGIN HIT:", req.body); // 👈 ADD THIS
 
